@@ -70,7 +70,7 @@ export default function App() {
   // Load products from localStorage or default with latest English translations merged
   const [products, setProducts] = useState(() => {
     try {
-      const saved = localStorage.getItem('revit_store_products_v4');
+      const saved = localStorage.getItem('revit_store_products_v5');
       if (!saved) return INITIAL_PRODUCTS;
       const parsed = JSON.parse(saved);
       return parsed.map((savedProd) => {
@@ -125,7 +125,7 @@ export default function App() {
   // Save products to localStorage on change
   useEffect(() => {
     try {
-      localStorage.setItem('revit_store_products_v4', JSON.stringify(products));
+      localStorage.setItem('revit_store_products_v5', JSON.stringify(products));
     } catch (e) {
       console.error('Failed to save products to localStorage', e);
     }
@@ -210,7 +210,7 @@ export default function App() {
 
   const handleResetProducts = () => {
     setProducts(INITIAL_PRODUCTS);
-    localStorage.removeItem('revit_store_products_v4');
+    localStorage.removeItem('revit_store_products_v5');
   };
 
   const handleImportProducts = (importedProducts) => {

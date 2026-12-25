@@ -41,11 +41,9 @@ export const PRODUCTS = [
     "badge": "ניסיון חינם 14 יום",
     "badgeEn": "14-day free trial",
     "badgeColor": "bg-emerald-500/20 text-emerald-400 border-emerald-500/40",
-    "price": null,
-    "priceLabel": "לפי הצעת מחיר",
-    "priceLabelEn": "Custom Quote",
+    "price": 150,
     "currency": "₪",
-    "isService": true,
+    "isService": false,
     "versionText": "Autodesk Revit",
     "revitVersions": [],
     "type": "תוסף C#",
@@ -75,7 +73,9 @@ export const PRODUCTS = [
       "DWG",
       "DWF"
     ],
-    "downloadUrl": "#"
+    "downloadUrl": "#",
+    "pricePeriod": "לשנה",
+    "pricePeriodEn": "/ year"
   },
   {
     "id": "easy-views",
@@ -87,11 +87,9 @@ export const PRODUCTS = [
     "badge": "תוסף",
     "badgeEn": "Add-in",
     "badgeColor": "bg-cyan-500/20 text-cyan-400 border-cyan-500/40",
-    "price": null,
-    "priceLabel": "לפי הצעת מחיר",
-    "priceLabelEn": "Custom Quote",
+    "price": 100,
     "currency": "₪",
-    "isService": true,
+    "isService": false,
     "versionText": "Autodesk Revit",
     "revitVersions": [],
     "type": "תוסף Revit",
@@ -102,11 +100,13 @@ export const PRODUCTS = [
     "descriptionEn": "An add-in that makes it easy to create sections and 3D views in a Revit model.",
     "features": [
       "יצירת חתכים בקלות",
-      "יצירת מבטי תלת־ממד בקלות"
+      "יצירת מבטי תלת־ממד בקלות",
+      "רישיון שנתי לכל משתמש"
     ],
     "featuresEn": [
       "Create sections easily",
-      "Create 3D views easily"
+      "Create 3D views easily",
+      "Annual license per user"
     ],
     "systemRequirements": "Autodesk Revit על Windows",
     "systemRequirementsEn": "Autodesk Revit on Windows",
@@ -116,7 +116,9 @@ export const PRODUCTS = [
       "Sections",
       "3D"
     ],
-    "downloadUrl": "#"
+    "downloadUrl": "#",
+    "pricePeriod": "לשנה",
+    "pricePeriodEn": "/ year"
   },
   {
     "id": "revit-ai-assistant",
@@ -128,37 +130,39 @@ export const PRODUCTS = [
     "badge": "AI",
     "badgeEn": "AI",
     "badgeColor": "bg-purple-500/20 text-purple-400 border-purple-500/40",
-    "price": null,
-    "priceLabel": "לפי הצעת מחיר",
-    "priceLabelEn": "Custom Quote",
+    "price": 300,
     "currency": "₪",
-    "isService": true,
+    "isService": false,
     "versionText": "Autodesk Revit",
     "revitVersions": [],
     "type": "תוסף C#",
     "typeEn": "C# Add-in",
     "shortDescription": "עוזר בינה מלאכותית בתוך Revit, למידול ולפעולות שחוזרות על עצמן.",
     "shortDescriptionEn": "An AI assistant inside Revit for modeling and repetitive tasks.",
-    "description": "עוזר מבוסס בינה מלאכותית שעובד בתוך Revit ועוזר במידול ובאוטומציה של פעולות שחוזרות על עצמן.",
-    "descriptionEn": "An AI-based assistant that works inside Revit and helps with modeling and automating repetitive tasks.",
+    "description": "עוזר מבוסס בינה מלאכותית שעובד בתוך Revit ועוזר במידול ובאוטומציה של פעולות שחוזרות על עצמן. דורש מפתח API משלך לשירות הבינה המלאכותית. המפתח לא כלול במחיר, והשימוש בו מחויב ישירות אצל הספק שלו.",
+    "descriptionEn": "An AI-based assistant that works inside Revit and helps with modeling and automating repetitive tasks. Requires your own API key for the AI service. The key is not included in the price, and its usage is billed directly by its provider.",
     "features": [
       "עזרה במידול בתוך Revit",
       "אוטומציה של פעולות חוזרות",
-      "רישיון שנתי לכל משתמש"
+      "רישיון שנתי לכל משתמש",
+      "דורש מפתח API משלך (לא כלול)"
     ],
     "featuresEn": [
       "Modeling help inside Revit",
       "Automation of repetitive tasks",
-      "Annual license per user"
+      "Annual license per user",
+      "Requires your own API key (not included)"
     ],
-    "systemRequirements": "Autodesk Revit על Windows",
-    "systemRequirementsEn": "Autodesk Revit on Windows",
+    "systemRequirements": "Autodesk Revit על Windows · מפתח API משלך",
+    "systemRequirementsEn": "Autodesk Revit on Windows · your own API key",
     "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
     "tags": [
       "AI",
       "Automation"
     ],
-    "downloadUrl": "#"
+    "downloadUrl": "#",
+    "pricePeriod": "לשנה",
+    "pricePeriodEn": "/ year"
   },
   {
     "id": "pyrevit-scripts",
@@ -170,11 +174,9 @@ export const PRODUCTS = [
     "badge": "pyRevit",
     "badgeEn": "pyRevit",
     "badgeColor": "bg-amber-500/20 text-amber-300 border-amber-500/50",
-    "price": null,
-    "priceLabel": "לפי הצעת מחיר",
-    "priceLabelEn": "Custom Quote",
+    "price": 200,
     "currency": "₪",
-    "isService": true,
+    "isService": false,
     "versionText": "Autodesk Revit",
     "revitVersions": [],
     "type": "הרחבת pyRevit",
@@ -185,11 +187,15 @@ export const PRODUCTS = [
     "descriptionEn": "pyRevit scripts for repetitive work. For example, an electrical model check that finds elements not assigned to a circuit, invalid panel names, load threshold issues and connection problems, and produces a report linked to model elements.",
     "features": [
       "בדיקת מודל חשמל",
-      "דוח HTML עם קישור לאלמנטים במודל"
+      "דוח HTML עם קישור לאלמנטים במודל",
+      "תשלום חד-פעמי",
+      "ללא עדכונים ותחזוקה של הכלים"
     ],
     "featuresEn": [
       "Electrical model check",
-      "HTML report linked to model elements"
+      "HTML report linked to model elements",
+      "One-time payment",
+      "No updates or maintenance included"
     ],
     "systemRequirements": "pyRevit מותקן (חינמי) ו-Autodesk Revit",
     "systemRequirementsEn": "pyRevit installed (free) and Autodesk Revit",
@@ -199,7 +205,9 @@ export const PRODUCTS = [
       "Python",
       "Electrical"
     ],
-    "downloadUrl": "#"
+    "downloadUrl": "#",
+    "pricePeriod": "חד-פעמי",
+    "pricePeriodEn": "one-time"
   },
   {
     "id": "ai-family-builder",
@@ -211,36 +219,40 @@ export const PRODUCTS = [
     "badge": "AI",
     "badgeEn": "AI",
     "badgeColor": "bg-purple-500/20 text-purple-400 border-purple-500/40",
-    "price": null,
-    "priceLabel": "לפי הצעת מחיר",
-    "priceLabelEn": "Custom Quote",
+    "price": 450,
     "currency": "₪",
-    "isService": true,
+    "isService": false,
     "versionText": "Autodesk Revit",
     "revitVersions": [],
     "type": "תוכנה",
     "typeEn": "Software",
     "shortDescription": "תוכנה שבונה משפחות בעזרת בינה מלאכותית ומייצאת אותן כקבצי משפחה ל-Revit.",
     "shortDescriptionEn": "Software that builds families with AI and exports them as Revit family files.",
-    "description": "תוכנה שבונה משפחות Revit בעזרת בינה מלאכותית, ומייצאת אותן כקבצי משפחה שאפשר לטעון ישר לפרויקט.",
-    "descriptionEn": "Software that builds Revit families with AI and exports them as family files you can load straight into a project.",
+    "description": "תוכנה שבונה משפחות Revit בעזרת בינה מלאכותית, ומייצאת אותן כקבצי משפחה שאפשר לטעון ישר לפרויקט. דורש מפתח API משלך לשירות הבינה המלאכותית. המפתח לא כלול במחיר, והשימוש בו מחויב ישירות אצל הספק שלו.",
+    "descriptionEn": "Software that builds Revit families with AI and exports them as family files you can load straight into a project. Requires your own API key for the AI service. The key is not included in the price, and its usage is billed directly by its provider.",
     "features": [
       "בניית משפחות בעזרת בינה מלאכותית",
-      "ייצוא קבצי משפחה ל-Revit"
+      "ייצוא קבצי משפחה ל-Revit",
+      "דורש מפתח API משלך (לא כלול)",
+      "רישיון שנתי לכל משתמש"
     ],
     "featuresEn": [
       "Build families with AI",
-      "Export family files for Revit"
+      "Export family files for Revit",
+      "Requires your own API key (not included)",
+      "Annual license per user"
     ],
-    "systemRequirements": "Autodesk Revit",
-    "systemRequirementsEn": "Autodesk Revit",
+    "systemRequirements": "Autodesk Revit · מפתח API משלך",
+    "systemRequirementsEn": "Autodesk Revit · your own API key",
     "image": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
     "tags": [
       "Families",
       "RFA",
       "AI"
     ],
-    "downloadUrl": "#"
+    "downloadUrl": "#",
+    "pricePeriod": "לשנה",
+    "pricePeriodEn": "/ year"
   },
   {
     "id": "electrical-families-service",
