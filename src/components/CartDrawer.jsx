@@ -46,7 +46,7 @@ export default function CartDrawer({ lang, t, isOpen, onClose, cartItems, onUpda
 
 ${itemsList}
 
-${totalFixedPrice > 0 ? `Total Products Subtotal: ${totalFixedPrice} ₪` : ''}
+${totalFixedPrice > 0 ? `Subtotal for add-ins and software: ${totalFixedPrice} ₪` : ''}
 
 Customer Details:
 Name: ${customerInfo.name || 'N/A'}
@@ -56,7 +56,7 @@ Notes: ${customerInfo.notes || 'None'}` : `שלום! אני מעוניין לה�
 
 ${itemsList}
 
-${totalFixedPrice > 0 ? `סה"כ לתשלום עבור מוצרים: ${totalFixedPrice} ₪` : ''}
+${totalFixedPrice > 0 ? `סה"כ לתוספים ולתוכנות: ${totalFixedPrice} ₪` : ''}
 
 פרטי מזמין:
 שם: ${customerInfo.name || 'לא צוין'}
@@ -235,6 +235,11 @@ ${totalFixedPrice > 0 ? `סה"כ לתשלום עבור מוצרים: ${totalFixe
                   </div>
                 )}
               </div>
+
+              {/* How payment works */}
+              <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+                {t('cartPaymentNote')}
+              </p>
 
               {/* Checkout Button WhatsApp */}
               <button
