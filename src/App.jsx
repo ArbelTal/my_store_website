@@ -102,7 +102,6 @@ export default function App() {
     const DEFAULT_SETTINGS = {
       whatsappNumber: '972528698705', 
       contactEmail: 'rbell.t@gmail.com', 
-      adminPin: '1234',
       emailjsServiceId: 'service_pvwlgn6',
       emailjsTemplateId: 'template_3ra3tt5',
       emailjsPublicKey: '8dWz_eu7BFxbEJobV'
