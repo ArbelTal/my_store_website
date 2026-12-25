@@ -11,6 +11,7 @@ import Footer from './components/Footer';
 import AdminPanel from './components/AdminPanel';
 import { PRODUCTS as INITIAL_PRODUCTS } from './data/products';
 import { translations } from './i18n/translations';
+import { ShoppingBag } from 'lucide-react';
 
 export default function App() {
   // Language state ('he' | 'en')
@@ -304,6 +305,24 @@ export default function App() {
         onAddToCart={handleAddToCart}
         isInCart={cartItems.some((item) => item?.id === selectedProductModal?.id)}
       />
+
+      {/* Floating cart button, bottom-right */}
+      {!isCartOpen && (
+        <button
+          type="button"
+          onClick={() => setIsCartOpen(true)}
+          aria-label={t('cart')}
+          title={t('cart')}
+          className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-xl shadow-cyan-500/30 hover:scale-105 active:scale-95 transition"
+        >
+          <ShoppingBag className="h-6 w-6" />
+          {totalCartItemCount > 0 && (
+            <span className="absolute -top-1 -left-1 min-w-[1.375rem] h-[1.375rem] px-1 rounded-full bg-white text-slate-950 text-xs font-black flex items-center justify-center shadow-md">
+              {totalCartItemCount}
+            </span>
+          )}
+        </button>
+      )}
 
       {/* Cart Drawer */}
       <CartDrawer
