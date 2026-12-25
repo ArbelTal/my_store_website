@@ -8,10 +8,10 @@ export const translations = {
     themeDark: "מצב כהה",
     
     // Hero
-    heroBadge: "תומך בגרסאות Revit 2021-2025 & pyRevit",
-    heroTitleLine1: "חנות התוספים והאוטומציות",
+    heroBadge: "Revit · pyRevit · C# · AI",
+    heroTitleLine1: "חשמל, תוספים ואוטומציות",
     heroTitleLine2: "לתוכנת Autodesk Revit",
-    heroSubtitle: "הפוך את עבודת המידול ברוויט למהירה, מדויקת ואוטומטית לחלוטין. תוספי C# מוכנים, סקריפטים ל-pyRevit, תבניות משרדיות תקניות ושירותי מידול BIM מותאמים אישית.",
+    heroSubtitle: "מהנדס חשמל שעובד ב-Revit כל יום. תוספים מוכנים ל-Revit, סקריפטים ל-pyRevit, מידול ושרטוט חשמל, בניית משפחות ואוטומציות בהזמנה.",
     exploreCatalog: "עיין בקטלוג התוספים",
     requestCustom: "הזמן פיתוח מותאם אישית",
 
@@ -19,7 +19,7 @@ export const translations = {
     cat_all: "הכל",
     cat_plugins: "תוספי Revit",
     cat_pyrevit: "אוטומציות pyRevit",
-    cat_templates: "תבניות ומשפחות",
+    cat_templates: "משפחות Revit",
     cat_services: "שירותים מקצועיים",
     showingResults: "מציג {{count}} מוצרים בקטלוג",
     resetFilters: "אפס את כל המסננים",
@@ -57,8 +57,8 @@ export const translations = {
     selectServiceType: "בחר סוג שירות...",
     service_plugin: "פיתוח תוסף C# ייעודי ל-Revit",
     service_pyrevit: "פיתוח סקריפטים ואוטומציות ב-pyRevit / Python",
-    service_family: "בניית ספריות משפחות פרמטריות ותבניות",
-    service_bim: "שירותי מידול BIM, תיאום מערכות ודוחות",
+    service_family: "בניית משפחות Revit פרמטריות",
+    service_bim: "מידול ושרטוט חשמל ב-Revit",
     projectDescription: "תאר את הדרישה, האתגר או הכלי המבוקש...",
     submitRequestWhatsApp: "שלח בקשה להצעת מחיר ב-WhatsApp",
 
@@ -78,12 +78,12 @@ export const translations = {
     notes: "הערות נוספות",
 
     // About & Footer
-    aboutTitle: "למה לבחור באוטומציות והתוספים שלנו?",
-    aboutSubtitle: "פיתוח מקצועי על ידי מומחי BIM ו-Revit API המותאם בדיוק לצורכי משרדי אדריכלות והנדסה בישראל.",
+    aboutTitle: "למה לעבוד איתי?",
+    aboutSubtitle: "מהנדס חשמל שעובד ב-Revit ביומיום ומפתח בו כלים, למשרדי תכנון, אדריכלות והנדסה בישראל.",
     feature1Title: "פיתוח C# & pyRevit מתקדם",
     feature1Desc: "תוספים מהירים שנבנו בשפת C# ישירות מול Revit API, לצד סקריפטים גמישים ל-pyRevit.",
-    feature2Title: "חיסכון דרמטי בשעות עבודה",
-    feature2Desc: "אוטומציה מלאה למשימות סיזיפיות: יצירת גיליונות, סנכרון פרמטרים, מספור מבטים ומידול.",
+    feature2Title: "פחות עבודה ידנית",
+    feature2Desc: "אוטומציה למשימות שחוזרות על עצמן: ייצוא גיליונות, יצירת מבטים, בדיקות מודל ובניית משפחות.",
     feature3Title: "תמיכה והתאמה אישית מלאה",
     feature3Desc: "ליווי מלא בהתקנה, הדרכת צוות המשרד ואפשרות להתאמת התוסף לדרישות הייחודיות שלכם.",
     rightsReserved: "כל הזכויות שמורות © {{year}} RevitTools Platform",
@@ -123,10 +123,10 @@ export const translations = {
     themeDark: "Dark Mode",
 
     // Hero
-    heroBadge: "Supports Revit 2021-2025 & pyRevit",
-    heroTitleLine1: "Plugins & Automations Store",
+    heroBadge: "Revit · pyRevit · C# · AI",
+    heroTitleLine1: "Electrical, Add-ins & Automations",
     heroTitleLine2: "for Autodesk Revit",
-    heroSubtitle: "Make your Revit modeling fast, accurate, and completely automated. Production-ready C# Add-ins, pyRevit scripts, office templates, and custom BIM services.",
+    heroSubtitle: "An electrical engineer working in Revit every day. Ready-made Revit add-ins, pyRevit scripts, electrical modeling and drafting, family building and custom automations.",
     exploreCatalog: "Explore Plugins Catalog",
     requestCustom: "Request Custom Development",
 
@@ -134,8 +134,8 @@ export const translations = {
     cat_all: "All",
     cat_plugins: "Revit Add-ins",
     cat_pyrevit: "pyRevit Automations",
-    cat_templates: "Templates & Families",
-    cat_services: "Professional BIM Services",
+    cat_templates: "Revit Families",
+    cat_services: "Professional Services",
     showingResults: "Showing {{count}} products in catalog",
     resetFilters: "Reset All Filters",
     noResults: "No products matched your search.",
@@ -172,8 +172,8 @@ export const translations = {
     selectServiceType: "Select service type...",
     service_plugin: "Custom C# Revit Add-in Development",
     service_pyrevit: "pyRevit / Python Scripting & Automations",
-    service_family: "Parametric Family Libraries & Templates",
-    service_bim: "BIM Modeling, Coordination & Reports",
+    service_family: "Parametric Revit Families",
+    service_bim: "Electrical Modeling & Drafting in Revit",
     projectDescription: "Describe your requirement, challenge, or requested tool...",
     submitRequestWhatsApp: "Send Quote Request on WhatsApp",
 
@@ -193,12 +193,12 @@ export const translations = {
     notes: "Additional Notes",
 
     // About & Footer
-    aboutTitle: "Why Choose Our Plugins & Automations?",
-    aboutSubtitle: "Developed by senior BIM experts and Revit API developers, tailored specifically for architecture and engineering firms.",
+    aboutTitle: "Why Work With Me?",
+    aboutSubtitle: "An electrical engineer who works in Revit daily and builds tools for it, for design, architecture and engineering offices.",
     feature1Title: "Advanced C# & pyRevit Development",
     feature1Desc: "High-performance C# Add-ins compiled directly for Revit API, alongside versatile pyRevit Python scripts.",
-    feature2Title: "Save Hundreds of Modeling Hours",
-    feature2Desc: "Automate tedious repetitive tasks: sheet creation, parameter sync, view batch numbering, and modeling.",
+    feature2Title: "Less Manual Work",
+    feature2Desc: "Automation for repetitive tasks: sheet export, view creation, model checks and family building.",
     feature3Title: "Full Support & Customization",
     feature3Desc: "Complete installation walkthrough, team training, and custom tailoring for your firm's standards.",
     rightsReserved: "All rights reserved © {{year}} RevitTools Platform",
