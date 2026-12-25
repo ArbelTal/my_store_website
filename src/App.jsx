@@ -80,6 +80,25 @@ export default function App() {
       // localStorage may be unavailable; nothing to clear
     }
   }, []);
+
+  // Load settings from localStorage or default
+  const [settings, setSettings] = useState(() => {
+    const DEFAULT_SETTINGS = {
+      whatsappNumber: '972528698705', 
+      contactEmail: 'rbell.t@gmail.com', 
+      emailjsServiceId: 'service_pvwlgn6',
+      emailjsTemplateId: 'template_3ra3tt5',
+      emailjsPublicKey: '8dWz_eu7BFxbEJobV'
+    };
+    try {
+      const saved = localStorage.getItem('revit_store_settings');
+      return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : DEFAULT_SETTINGS;
+    } catch (e) {
+      return DEFAULT_SETTINGS;
+    }
+  });
+
+  const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProductModal, setSelectedProductModal] = useState(null);
   const [cartItems, setCartItems] = useState([]);
