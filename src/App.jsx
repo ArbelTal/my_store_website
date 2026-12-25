@@ -306,8 +306,8 @@ export default function App() {
         isInCart={cartItems.some((item) => item?.id === selectedProductModal?.id)}
       />
 
-      {/* Floating cart button, bottom-right */}
-      {!isCartOpen && (
+      {/* Floating cart button, bottom-right, only when the cart has items */}
+      {!isCartOpen && totalCartItemCount > 0 && (
         <button
           type="button"
           onClick={() => setIsCartOpen(true)}
