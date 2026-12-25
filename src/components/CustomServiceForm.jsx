@@ -18,9 +18,9 @@ export default function CustomServiceForm({ lang, t, settings }) {
     
     const serviceNames = {
       pyrevit: isEn ? 'Custom pyRevit / Python Automation Development' : 'פיתוח אוטומציה / סקריפט pyRevit מותאם אישית',
-      template: isEn ? 'Custom Office Revit Template' : 'בניית תבנית משרדית (Revit Template)',
+      template: isEn ? 'Electrical Modeling & Drafting in Revit' : 'מידול ושרטוט חשמל ב-Revit',
       families: isEn ? 'Parametric Family Library Development' : 'פיתוח ספרית משפחות פרמטריות (Families)',
-      bim: isEn ? 'BIM Modeling & CAD Conversion Services' : 'שירותי מידול BIM / המרת CAD ל-Revit'
+      bim: isEn ? 'BIM Support & Revit Training' : 'ליווי BIM והדרכת Revit'
     };
 
     const message = `Hello! I would like a custom quote for: ${serviceNames[serviceType]}
@@ -97,7 +97,7 @@ ${formData.details}`;
                   }`}
                 >
                   <FileSpreadsheet className="h-7 w-7 text-cyan-600 dark:text-cyan-400 mb-2" />
-                  <span className="text-xs font-bold">{isEn ? 'Office Template' : 'תבנית משרדית'}</span>
+                  <span className="text-xs font-bold">{isEn ? 'Electrical Modeling' : 'מידול חשמל'}</span>
                 </button>
 
                 <button
@@ -123,7 +123,7 @@ ${formData.details}`;
                   }`}
                 >
                   <Layers className="h-7 w-7 text-cyan-600 dark:text-cyan-400 mb-2" />
-                  <span className="text-xs font-bold">{isEn ? 'BIM Modeling' : 'מידול BIM'}</span>
+                  <span className="text-xs font-bold">{isEn ? 'BIM Support' : 'ליווי BIM'}</span>
                 </button>
 
               </div>
@@ -136,7 +136,7 @@ ${formData.details}`;
                 <input
                   type="text"
                   required
-                  placeholder="John Doe"
+                  placeholder={isEn ? "Full name" : "ישראל ישראלי"}
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cyan-500 transition"
@@ -148,7 +148,7 @@ ${formData.details}`;
                 <input
                   type="tel"
                   required
-                  placeholder="+1-555-0000"
+                  placeholder="050-0000000"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cyan-500 transition"
@@ -159,7 +159,7 @@ ${formData.details}`;
                 <label className="block text-xs font-bold text-slate-800 dark:text-slate-300 mb-1.5">{t('emailAddress')}</label>
                 <input
                   type="email"
-                  placeholder="name@example.com"
+                  placeholder="name@office.co.il"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-cyan-500 transition"
@@ -192,7 +192,7 @@ ${formData.details}`;
               <textarea
                 required
                 rows={4}
-                placeholder={isEn ? "Describe your manual task to automate, requested template specifications, or family details..." : "תאר את הפעולה הידנית שברצונך לאוטומט, סוג התבנית המבוקשת או מפרט המשפחה..."}
+                placeholder={isEn ? "Describe the project, the manual task to automate, or the family you need..." : "תארו את הפרויקט, את הפעולה הידנית שתרצו לאטמט או את המשפחה שאתם צריכים..."}
                 value={formData.details}
                 onChange={(e) => setFormData({ ...formData, details: e.target.value })}
                 className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 rounded-xl p-3.5 text-sm focus:outline-none focus:border-cyan-500 transition"

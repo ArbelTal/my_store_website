@@ -91,7 +91,7 @@ export default function ProductModal({ lang, t, product, onClose, onAddToCart, i
                 ) : (
                   <div className="flex items-baseline gap-1">
                     <span className="text-2xl font-black text-slate-900 dark:text-white font-mono">{price}</span>
-                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{currency} {supportsWorkstations ? t('perWorkstation') : ''}</span>
+                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{currency} {(isEn ? product.pricePeriodEn : product.pricePeriod) || ''} {supportsWorkstations ? t('perWorkstation') : ''}</span>
                   </div>
                 )}
               </div>

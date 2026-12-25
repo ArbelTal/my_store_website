@@ -35,9 +35,9 @@ export default function CartDrawer({ lang, t, isOpen, onClose, cartItems, onUpda
         if (isPlugin) {
           const qty = item.quantity || 1;
           const itemTotal = (item.price || 0) * qty;
-          return `${idx + 1}. ${itemTitle} - ${qty} ${t('workstations')} (${item.price} ₪ x ${qty} = ${itemTotal} ₪)`;
+          return `${idx + 1}. ${itemTitle} - ${qty} ${t('workstations')} (${item.price} ₪ x ${qty} = ${itemTotal} ₪${((isEn ? item.pricePeriodEn : item.pricePeriod) ? ' ' + (isEn ? item.pricePeriodEn : item.pricePeriod) : '')})`;
         } else {
-          return `${idx + 1}. ${itemTitle} (${item.price} ₪)`;
+          return `${idx + 1}. ${itemTitle} (${item.price} ₪${((isEn ? item.pricePeriodEn : item.pricePeriod) ? ' ' + (isEn ? item.pricePeriodEn : item.pricePeriod) : '')})`;
         }
       })
       .join('\n');
