@@ -77,7 +77,6 @@ export default function AdminPanel({
   const [settingsForm, setSettingsForm] = useState({
     whatsappNumber: settings.whatsappNumber || '972528698705',
     contactEmail: settings.contactEmail || 'rbell.t@gmail.com',
-    adminPin: settings.adminPin || '1234',
     emailjsServiceId: settings.emailjsServiceId || 'service_pvwlgn6',
     emailjsTemplateId: settings.emailjsTemplateId || 'template_3ra3tt5',
     emailjsPublicKey: settings.emailjsPublicKey || '8dWz_eu7BFxbEJobV'
@@ -160,23 +159,12 @@ export default function AdminPanel({
     }
 
     const cleanInput = otpCode.trim();
-    if (cleanInput === generatedOtp || cleanInput === (settings.adminPin || '1234')) {
+    if (cleanInput === generatedOtp) {
       setIsAuthenticated(true);
       setAuthError('');
       showToast(isEn ? '2FA Authentication Successful!' : 'אימות דו-שלבי עבר בהצלחה!');
     } else {
       setAuthError(isEn ? 'Invalid verification code! Check your email.' : 'קוד אימות שגוי! בדוק את הקוד שנשלח אלייך במייל');
-    }
-  };
-
-  // PIN Backup Login
-  const handlePinLogin = (e) => {
-    e.preventDefault();
-    if (pinInput === (settings.adminPin || '1234')) {
-      setIsAuthenticated(true);
-      setAuthError('');
-    } else {
-      setAuthError(isEn ? 'Incorrect PIN code!' : 'סיסמה שגויה! נסה שוב');
     }
   };
 
@@ -431,47 +419,10 @@ export default function AdminPanel({
                         ↻ {t('resendOtpBtn')}
                       </button>
 
-                      <button
-                        type="button"
-                        onClick={() => setAuthMode('pin')}
-                        className="text-slate-400 hover:text-white"
-                      >
-                        {isEn ? 'Use PIN Backup' : 'התחבר עם PIN חלופי'}
-                      </button>
                     </div>
                   </form>
                 )}
               </div>
-            )}
-
-            {/* PIN Backup Mode Form */}
-            {authMode === 'pin' && (
-              <form onSubmit={handlePinLogin} className="space-y-4">
-                <input
-                  type="password"
-                  required
-                  autoFocus
-                  placeholder={t('pinPlaceholder')}
-                  value={pinInput}
-                  onChange={(e) => setPinInput(e.target.value)}
-                  className="w-full text-center tracking-widest text-lg bg-slate-950 border border-slate-800 text-white rounded-xl py-3 px-4 focus:outline-none focus:border-cyan-500"
-                />
-
-                <button
-                  type="submit"
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/20 transition"
-                >
-                  {t('loginBtn')}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setAuthMode('2fa')}
-                  className="text-xs text-cyan-400 hover:underline block mx-auto pt-1"
-                >
-                  {isEn ? '← Back to 2FA Email Code' : '← חזור לאימות 2FA במייל'}
-                </button>
-              </form>
             )}
 
             {authError && <p className="text-xs text-red-400 font-bold bg-red-950/40 p-2 rounded-lg border border-red-500/30">{authError}</p>}
@@ -895,16 +846,6 @@ export default function AdminPanel({
                       required
                       value={settingsForm.contactEmail}
                       onChange={(e) => setSettingsForm({ ...settingsForm, contactEmail: e.target.value })}
-                      className="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-cyan-500"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Backup PIN Code' : 'קוד גישה (PIN) חלופי'}</label>
-                    <input
-                      type="text"
-                      value={settingsForm.adminPin}
-                      onChange={(e) => setSettingsForm({ ...settingsForm, adminPin: e.target.value })}
                       className="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-cyan-500"
                     />
                   </div>

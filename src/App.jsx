@@ -67,69 +67,24 @@ export default function App() {
     return text;
   };
 
-  // Load products from localStorage or default with latest English translations merged
-  const [products, setProducts] = useState(() => {
-    try {
-      const saved = localStorage.getItem('revit_store_products_v5');
-      if (!saved) return INITIAL_PRODUCTS;
-      const parsed = JSON.parse(saved);
-      return parsed.map((savedProd) => {
-        const initialMatch = INITIAL_PRODUCTS.find((p) => p.id === savedProd.id);
-        if (initialMatch) {
-          return {
-            ...savedProd,
-            image: initialMatch.image || savedProd.image,
-            titleEn: initialMatch.titleEn || savedProd.titleEn || savedProd.title,
-            categoryNameEn: initialMatch.categoryNameEn || savedProd.categoryNameEn || savedProd.categoryName,
-            badgeEn: initialMatch.badgeEn || savedProd.badgeEn || savedProd.badge,
-            shortDescriptionEn: initialMatch.shortDescriptionEn || savedProd.shortDescriptionEn || savedProd.shortDescription,
-            descriptionEn: initialMatch.descriptionEn || savedProd.descriptionEn || savedProd.description,
-            featuresEn: initialMatch.featuresEn || savedProd.featuresEn || savedProd.features,
-            systemRequirementsEn: initialMatch.systemRequirementsEn || savedProd.systemRequirementsEn || savedProd.systemRequirements,
-            typeEn: initialMatch.typeEn || savedProd.typeEn || savedProd.type,
-            priceLabelEn: initialMatch.priceLabelEn || savedProd.priceLabelEn || savedProd.priceLabel
-          };
-        }
-        return savedProd;
-      });
-    } catch (e) {
-      return INITIAL_PRODUCTS;
-    }
-  });
+  // Products always come from src/data/products.js, so every visitor sees the current catalog.
+  // Admin panel edits apply only to the current page session and are not saved.
+  const [products, setProducts] = useState(INITIAL_PRODUCTS);
 
-  // Load settings from localStorage or default
-  const [settings, setSettings] = useState(() => {
-    const DEFAULT_SETTINGS = {
-      whatsappNumber: '972528698705', 
-      contactEmail: 'rbell.t@gmail.com', 
-      adminPin: '1234',
-      emailjsServiceId: 'service_pvwlgn6',
-      emailjsTemplateId: 'template_3ra3tt5',
-      emailjsPublicKey: '8dWz_eu7BFxbEJobV'
-    };
+  // Clear catalog copies that older versions of the site saved in visitors' browsers
+  useEffect(() => {
     try {
-      const saved = localStorage.getItem('revit_store_settings');
-      return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : DEFAULT_SETTINGS;
+      ['revit_store_products', 'revit_store_products_v3', 'revit_store_products_v4', 'revit_store_products_v5']
+        .forEach((key) => localStorage.removeItem(key));
     } catch (e) {
-      return DEFAULT_SETTINGS;
+      // localStorage may be unavailable; nothing to clear
     }
-  });
-
-  const [activeCategory, setActiveCategory] = useState('all');
+  }, []);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProductModal, setSelectedProductModal] = useState(null);
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
-
-  // Save products to localStorage on change
-  useEffect(() => {
-    try {
-      localStorage.setItem('revit_store_products_v5', JSON.stringify(products));
-    } catch (e) {
-      console.error('Failed to save products to localStorage', e);
-    }
-  }, [products]);
 
   // Save settings to localStorage on change
   useEffect(() => {
@@ -210,7 +165,6 @@ export default function App() {
 
   const handleResetProducts = () => {
     setProducts(INITIAL_PRODUCTS);
-    localStorage.removeItem('revit_store_products_v5');
   };
 
   const handleImportProducts = (importedProducts) => {
