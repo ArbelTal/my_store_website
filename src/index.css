@@ -115,3 +115,44 @@
   user-select: none;
   z-index: 0;
 }
+
+/* ---------- Accessibility (IS 5568 / WCAG 2.0 AA) ---------- */
+
+/* Placeholder text with enough contrast */
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* A clear outline on whatever has keyboard focus.
+   Kept outside the Tailwind layers and marked important so `focus:outline-none` utilities can't hide it. */
+:focus-visible {
+  outline: 3px solid #0e7490 !important;
+  outline-offset: 2px !important;
+}
+html.dark :focus-visible {
+  outline-color: #22d3ee !important;
+}
+
+/* Containers that receive focus only by script (dialogs, main content, page heading) need no outline */
+[tabindex="-1"]:focus:not(:focus-visible),
+[tabindex="-1"]:focus-visible {
+  outline: none !important;
+}
+
+/* Respect the system "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

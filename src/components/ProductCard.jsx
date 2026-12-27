@@ -21,13 +21,13 @@ export default function ProductCard({ lang, t, product, onQuickView, onAddToCart
   } = product;
 
   return (
-    <div className="group relative flex flex-col bg-white dark:bg-slate-900/80 rounded-2xl border border-slate-200 dark:border-cyan-500/15 overflow-hidden transition-all duration-300 hover:border-cyan-400 dark:hover:border-cyan-500/40 shadow-sm hover:shadow-xl dark:shadow-none hover:-translate-y-1">
+    <article aria-labelledby={`product-title-${product.id}`} className="group relative flex flex-col bg-white dark:bg-slate-900/80 rounded-2xl border border-slate-200 dark:border-cyan-500/15 overflow-hidden transition-all duration-300 hover:border-cyan-400 dark:hover:border-cyan-500/40 shadow-sm hover:shadow-xl dark:shadow-none hover:-translate-y-1">
       
       {/* Thumbnail Image Header */}
       <div className="relative h-48 w-full overflow-hidden bg-slate-900 dark:bg-slate-950">
         <img
           src={image}
-          alt={title}
+          alt=""
           className="h-full w-full object-cover opacity-90 dark:opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
@@ -46,7 +46,7 @@ export default function ProductCard({ lang, t, product, onQuickView, onAddToCart
 
         {/* Category Pill overlay bottom */}
         <div className="absolute bottom-3 right-3">
-          <span className="text-[11px] font-semibold text-cyan-600 dark:text-cyan-400 bg-white/95 dark:bg-cyan-950/90 border border-cyan-200 dark:border-cyan-800/80 px-2.5 py-1 rounded-md shadow-sm">
+          <span className="text-[11px] font-semibold text-cyan-700 dark:text-cyan-400 bg-white/95 dark:bg-cyan-950/90 border border-cyan-200 dark:border-cyan-800/80 px-2.5 py-1 rounded-md shadow-sm">
             {categoryName}
           </span>
         </div>
@@ -56,7 +56,7 @@ export default function ProductCard({ lang, t, product, onQuickView, onAddToCart
       <div className="flex flex-1 flex-col p-5">
         
         {/* Title */}
-        <h3 className="font-heading font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors leading-snug mb-2">
+        <h3 id={`product-title-${product.id}`} className="font-heading font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-300 transition-colors leading-snug mb-2">
           {title}
         </h3>
 
@@ -80,7 +80,7 @@ export default function ProductCard({ lang, t, product, onQuickView, onAddToCart
           {/* Price */}
           <div>
             {isService ? (
-              <div className="text-xs font-bold text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/50 px-2 py-1 rounded border border-cyan-200 dark:border-cyan-900/50">
+              <div className="text-xs font-bold text-cyan-700 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/50 px-2 py-1 rounded border border-cyan-200 dark:border-cyan-900/50">
                 {priceLabel}
               </div>
             ) : (
@@ -96,16 +96,21 @@ export default function ProductCard({ lang, t, product, onQuickView, onAddToCart
             
             {/* Quick View Button */}
             <button
+              type="button"
               onClick={() => onQuickView(product)}
+              aria-label={`${t('quickView')}: ${title}`}
+              aria-haspopup="dialog"
               className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition"
               title={t('quickView')}
             >
-              <Eye className="h-4 w-4" />
+              <Eye aria-hidden="true" className="h-4 w-4" />
             </button>
 
             {/* Add to Cart Button */}
             <button
+              type="button"
               onClick={() => onAddToCart(product)}
+              aria-describedby={`product-title-${product.id}`}
               className={`flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold transition shadow-md ${
                 isInCart
                   ? 'bg-emerald-500 text-slate-950 shadow-emerald-500/20'
@@ -114,12 +119,12 @@ export default function ProductCard({ lang, t, product, onQuickView, onAddToCart
             >
               {isInCart ? (
                 <>
-                  <Check className="h-4 w-4" />
+                  <Check aria-hidden="true" className="h-4 w-4" />
                   <span>{t('inCart')}</span>
                 </>
               ) : (
                 <>
-                  <ShoppingBag className="h-4 w-4" />
+                  <ShoppingBag aria-hidden="true" className="h-4 w-4" />
                   <span>{isService ? t('requestQuote') : t('addToCart')}</span>
                 </>
               )}
@@ -131,6 +136,6 @@ export default function ProductCard({ lang, t, product, onQuickView, onAddToCart
 
       </div>
 
-    </div>
+    </article>
   );
 }

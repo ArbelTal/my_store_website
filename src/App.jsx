@@ -9,6 +9,7 @@ import CartDrawer from './components/CartDrawer';
 import AboutServices from './components/AboutServices';
 import Footer from './components/Footer';
 import AdminPanel from './components/AdminPanel';
+import AccessibilityStatement from './components/AccessibilityStatement';
 import { PRODUCTS as INITIAL_PRODUCTS } from './data/products';
 import { translations } from './i18n/translations';
 import { ShoppingBag } from 'lucide-react';
@@ -98,6 +99,23 @@ export default function App() {
       return DEFAULT_SETTINGS;
     }
   });
+
+  // Simple hash route: #accessibility shows the accessibility statement, anything else shows the store
+  const getRoute = () =>
+    typeof window !== 'undefined' && window.location.hash === '#accessibility' ? 'accessibility' : 'store';
+  const [route, setRoute] = useState(getRoute);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = getRoute();
+      setRoute((prev) => {
+        if (prev !== next) window.scrollTo(0, 0);
+        return next;
+      });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -205,9 +223,59 @@ export default function App() {
 
   const totalCartItemCount = cartItems.reduce((acc, item) => acc + (item.quantity || 1), 0);
 
+  const skipLink = (
+    <a
+      href="#main-content"
+      onClick={(e) => {
+        e.preventDefault();
+        const el = document.getElementById('main-content');
+        if (el) {
+          el.focus();
+          el.scrollIntoView();
+        }
+      }}
+      className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[60] focus:px-4 focus:py-3 focus:rounded-xl focus:bg-white focus:text-slate-950 focus:font-bold focus:shadow-xl"
+    >
+      {t('skipToContent')}
+    </a>
+  );
+
+  if (route === 'accessibility') {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-300 overflow-x-hidden w-full max-w-full relative">
+        {skipLink}
+        <header className="w-full border-b border-slate-200 dark:border-cyan-500/15 bg-white/90 dark:bg-slate-950/85">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <a href="#" className="flex items-center gap-2 sm:gap-3 rounded-lg" aria-label={t('backToStore')}>
+              <img src="/logo.png" alt="" className="h-8 sm:h-10 w-auto object-contain" />
+              <span aria-hidden="true" className="font-heading font-extrabold text-base sm:text-lg text-slate-900 dark:text-white tracking-wide">
+                REVIT<span className="text-cyan-500">TOOLS</span>
+              </span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setLang(lang === 'he' ? 'en' : 'he')}
+              aria-label={t('switchLanguage')}
+              lang={lang === 'he' ? 'en' : 'he'}
+              className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-xs font-mono font-extrabold"
+            >
+              <span aria-hidden="true">{lang === 'he' ? 'עב' : 'EN'}</span>
+            </button>
+          </div>
+        </header>
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+          <AccessibilityStatement lang={lang} t={t} />
+        </main>
+        <Footer lang={lang} t={t} />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-cyan-500 selection:text-slate-950 transition-colors duration-300 overflow-x-hidden w-full max-w-full relative">
       
+      {skipLink}
+
       {/* Top Header */}
       <Header
         lang={lang}
@@ -236,7 +304,7 @@ export default function App() {
       />
 
       {/* Category Filter & Catalog Grid */}
-      <main className="flex-1 pb-20">
+      <main id="main-content" tabIndex={-1} className="flex-1 pb-20 focus:outline-none">
         <CategoryFilter
           lang={lang}
           t={t}
@@ -250,14 +318,15 @@ export default function App() {
         {/* Product Cards Grid */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {filteredProducts.length === 0 ? (
-            <div className="text-center py-20 bg-slate-900/50 rounded-3xl border border-slate-800">
-              <p className="text-slate-400 text-base font-medium">{t('noResults')}</p>
+            <div className="text-center py-20 bg-white dark:bg-slate-900/50 rounded-3xl border border-slate-200 dark:border-slate-800">
+              <p className="text-slate-600 dark:text-slate-300 text-base font-medium">{t('noResults')}</p>
               <button
+                type="button"
                 onClick={() => {
                   setActiveCategory('all');
                   setSearchQuery('');
                 }}
-                className="mt-4 text-xs font-bold text-cyan-400 hover:underline"
+                className="mt-4 text-xs font-bold text-cyan-700 dark:text-cyan-400 hover:underline"
               >
                 {t('resetFilters')}
               </button>
@@ -311,13 +380,13 @@ export default function App() {
         <button
           type="button"
           onClick={() => setIsCartOpen(true)}
-          aria-label={t('cart')}
+          aria-label={t('cartWithCount', { count: totalCartItemCount })}
           title={t('cart')}
-          className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-xl shadow-cyan-500/30 hover:scale-105 active:scale-95 transition"
+          className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 shadow-xl shadow-cyan-500/30 hover:scale-105 active:scale-95 transition"
         >
-          <ShoppingBag className="h-6 w-6" />
+          <ShoppingBag aria-hidden="true" className="h-6 w-6" />
           {totalCartItemCount > 0 && (
-            <span className="absolute -top-1 -left-1 min-w-[1.375rem] h-[1.375rem] px-1 rounded-full bg-white text-slate-950 text-xs font-black flex items-center justify-center shadow-md">
+            <span aria-hidden="true" className="absolute -top-1 -left-1 min-w-[1.375rem] h-[1.375rem] px-1 rounded-full bg-white text-slate-950 text-xs font-black flex items-center justify-center shadow-md">
               {totalCartItemCount}
             </span>
           )}

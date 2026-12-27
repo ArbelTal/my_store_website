@@ -40,11 +40,17 @@ export default {
       animation: {
         'pulse-glow': 'pulseGlow 3s infinite ease-in-out',
         'float': 'float 4s ease-in-out infinite',
+        // Bounces a few times and stops, so nothing on the page moves for more than 5 seconds
+        'bounce-few': 'bounceFew 1s 3',
       },
       keyframes: {
         pulseGlow: {
           '0%, 100%': { boxShadow: '0 0 15px rgba(0, 163, 255, 0.3)' },
           '50%': { boxShadow: '0 0 30px rgba(0, 163, 255, 0.7)' },
+        },
+        bounceFew: {
+          '0%, 100%': { transform: 'translateY(-25%)', animationTimingFunction: 'cubic-bezier(0.8, 0, 1, 1)' },
+          '50%': { transform: 'none', animationTimingFunction: 'cubic-bezier(0, 0, 0.2, 1)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
