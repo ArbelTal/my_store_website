@@ -8,8 +8,9 @@ export default function Hero({ lang, t, onExploreClick, onRequestCustomClick }) 
     <section className="relative overflow-hidden w-full max-w-full pt-8 pb-16 md:pt-20 md:pb-28 border-b border-slate-200 dark:border-cyan-500/10 transition-colors">
       
       {/* Background Blueprint Logo Watermark */}
-      <div className={`absolute ${isRtl ? 'left-0' : 'right-0'} top-1/2 -translate-y-1/2 opacity-15 dark:opacity-20 pointer-events-none select-none max-w-xl hidden xl:block z-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]`}>
-        <img src="/watermark.png" alt="" className="w-[580px] max-w-full h-auto filter drop-shadow-[0_0_30px_rgba(0,163,255,0.5)] blur-[1px]" />
+      {/* Phone and tablet: smaller, fainter and centered behind the title. Wide screens (xl): full size at the side. */}
+      <div aria-hidden="true" className={`absolute top-1/2 -translate-y-1/2 ${isRtl ? 'left-1/2 -translate-x-1/2 xl:left-0' : 'right-1/2 translate-x-1/2 xl:right-0'} xl:translate-x-0 opacity-[0.08] dark:opacity-[0.12] xl:opacity-15 xl:dark:opacity-20 pointer-events-none select-none max-w-xl z-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]`}>
+        <img src="/watermark.png" alt="" className="w-[280px] sm:w-[400px] xl:w-[580px] max-w-[85vw] xl:max-w-full h-auto filter drop-shadow-[0_0_30px_rgba(0,163,255,0.5)] blur-[1px]" />
       </div>
 
       {/* Hero Glow Effects */}
