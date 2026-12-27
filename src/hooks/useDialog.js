@@ -31,8 +31,9 @@ export default function useDialog(isOpen, onClose) {
     const getFocusable = () => {
       const node = containerRef.current;
       if (!node) return [];
+      // Skip hidden elements (display:none or inside a hidden parent)
       return Array.from(node.querySelectorAll(FOCUSABLE)).filter(
-        (el) => el.offsetParent !== null || el === document.activeElement
+        (el) => el.getClientRects().length > 0 || el === document.activeElement
       );
     };
 

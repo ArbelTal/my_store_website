@@ -6,10 +6,10 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 // - lastReviewedHe / lastReviewedEn: the date the site's accessibility was last checked
 //   and this statement was last updated (for example '27.12.2026' / 'December 27, 2026')
 const STATEMENT_DETAILS = {
-  coordinatorName: '',
-  coordinatorNameEn: '',
-  lastReviewedHe: '',
-  lastReviewedEn: '',
+  coordinatorName: 'ארבל טל',
+  coordinatorNameEn: 'Arbel Tal',
+  lastReviewedHe: '27.12.2026',
+  lastReviewedEn: 'December 27, 2026',
 };
 
 // Contact details, the same ones shown in the site footer
