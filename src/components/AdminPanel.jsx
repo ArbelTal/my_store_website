@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Plus, Trash2, Edit3, Lock, Settings, Download, Upload, Key, Mail, ShieldCheck, RefreshCw, Send, CheckCircle } from 'lucide-react';
 import { CATEGORIES } from '../data/products';
+import useDialog from '../hooks/useDialog';
 
 export default function AdminPanel({
   lang,
@@ -53,7 +54,7 @@ export default function AdminPanel({
     categoryNameEn: 'Revit Add-ins',
     badge: 'חדש',
     badgeEn: 'New',
-    badgeColor: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40',
+    badgeColor: 'bg-cyan-950/90 text-cyan-200 border-cyan-500/50',
     price: 200,
     currency: '₪',
     priceLabel: 'לפי הצעת מחיר',
@@ -198,7 +199,7 @@ export default function AdminPanel({
       categoryNameEn: 'Revit Add-ins',
       badge: 'חדש',
       badgeEn: 'New',
-      badgeColor: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40',
+      badgeColor: 'bg-cyan-950/90 text-cyan-200 border-cyan-500/50',
       price: 200,
       currency: '₪',
       priceLabel: 'לפי הצעת מחיר',
@@ -312,13 +313,20 @@ export default function AdminPanel({
     e.target.value = '';
   };
 
+  const dialogRef = useDialog(isOpen, onClose);
+
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-1.5 sm:p-5 overflow-y-auto bg-slate-950/70 dark:bg-slate-950/85 backdrop-blur-md animate-fade-in pt-3 pb-8 sm:py-6">
       
       <div 
-        className="relative w-full max-w-4xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-cyan-500/30 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden my-0 sm:my-auto flex flex-col max-h-[96vh] sm:max-h-[92vh] text-slate-900 dark:text-slate-100 transition-colors"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="admin-dialog-title"
+        tabIndex={-1}
+        className="relative w-full max-w-4xl focus:outline-none bg-white dark:bg-slate-900 border border-slate-200 dark:border-cyan-500/30 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden my-0 sm:my-auto flex flex-col max-h-[96vh] sm:max-h-[92vh] text-slate-900 dark:text-slate-100 transition-colors"
         onClick={(e) => e.stopPropagation()}
       >
         
@@ -329,12 +337,15 @@ export default function AdminPanel({
               <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5 text-cyan-600 dark:text-cyan-400" />
             </div>
             <div>
-              <h2 className="font-heading font-extrabold text-sm sm:text-xl text-slate-900 dark:text-white">{t('adminTitle')}</h2>
+              <h2 id="admin-dialog-title" className="font-heading font-extrabold text-sm sm:text-xl text-slate-900 dark:text-white">{t('adminTitle')}</h2>
               <span className="text-[10px] sm:text-xs text-cyan-600 dark:text-cyan-400 font-mono hidden sm:inline-block">{t('adminSubtitle')}</span>
             </div>
           </div>
 
           <button
+            type="button"
+            aria-label={t('closeAdmin')}
+            data-autofocus
             onClick={() => {
               setIsAuthenticated(false);
               onClose();
@@ -347,7 +358,7 @@ export default function AdminPanel({
 
         {/* Notifications Toast Banner */}
         {notification && (
-          <div className="bg-cyan-500/20 border-b border-cyan-500/30 text-cyan-300 text-xs text-center py-2.5 px-4 font-bold animate-fade-in flex items-center justify-center gap-2">
+          <div role="status" className="bg-cyan-500/20 border-b border-cyan-500/30 text-cyan-300 text-xs text-center py-2.5 px-4 font-bold animate-fade-in flex items-center justify-center gap-2">
             <CheckCircle className="h-4 w-4 text-cyan-400 shrink-0" />
             <span>{notification}</span>
           </div>
@@ -393,6 +404,9 @@ export default function AdminPanel({
                         required
                         autoFocus
                         maxLength={6}
+                        autoComplete="one-time-code"
+                        inputMode="numeric"
+                        aria-label={t('enterOtpPlaceholder')}
                         placeholder={t('enterOtpPlaceholder')}
                         value={otpCode}
                         onChange={(e) => setOtpCode(e.target.value)}
@@ -425,7 +439,7 @@ export default function AdminPanel({
               </div>
             )}
 
-            {authError && <p className="text-xs text-red-400 font-bold bg-red-950/40 p-2 rounded-lg border border-red-500/30">{authError}</p>}
+            {authError && <p role="alert" className="text-xs text-red-400 font-bold bg-red-950/40 p-2 rounded-lg border border-red-500/30">{authError}</p>}
 
           </div>
         ) : (
@@ -543,8 +557,8 @@ export default function AdminPanel({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Product Name (Hebrew) *' : 'שם המוצר/השירות (בעברית) *'}</label>
-                      <input
+                      <label htmlFor="admin-field-1" className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Product Name (Hebrew) *' : 'שם המוצר/השירות (בעברית) *'}</label>
+                      <input id="admin-field-1"
                         type="text"
                         required
                         value={formData.title}
@@ -555,8 +569,8 @@ export default function AdminPanel({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Product Name (English)' : 'שם המוצר (באנגלית)'}</label>
-                      <input
+                      <label htmlFor="admin-field-2" className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Product Name (English)' : 'שם המוצר (באנגלית)'}</label>
+                      <input id="admin-field-2"
                         type="text"
                         value={formData.titleEn}
                         onChange={(e) => setFormData({ ...formData, titleEn: e.target.value })}
@@ -568,8 +582,8 @@ export default function AdminPanel({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Category *' : 'קטגוריה *'}</label>
-                      <select
+                      <label htmlFor="admin-field-3" className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Category *' : 'קטגוריה *'}</label>
+                      <select id="admin-field-3"
                         value={formData.category}
                         onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                         className="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-cyan-500"
@@ -581,8 +595,8 @@ export default function AdminPanel({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'File / Tool Type' : 'סוג הקובץ / כלי'}</label>
-                      <input
+                      <label htmlFor="admin-field-4" className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'File / Tool Type' : 'סוג הקובץ / כלי'}</label>
+                      <input id="admin-field-4"
                         type="text"
                         value={formData.type}
                         onChange={(e) => setFormData({ ...formData, type: e.target.value })}
@@ -595,8 +609,8 @@ export default function AdminPanel({
                   {/* Badge / Tag Editing Section */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
                     <div>
-                      <label className="block text-xs font-bold text-amber-400 mb-1">{isEn ? 'Badge / Tag (Hebrew)' : 'תווית/תגית מוצר (בעברית)'}</label>
-                      <input
+                      <label htmlFor="admin-field-5" className="block text-xs font-bold text-amber-400 mb-1">{isEn ? 'Badge / Tag (Hebrew)' : 'תווית/תגית מוצר (בעברית)'}</label>
+                      <input id="admin-field-5"
                         type="text"
                         placeholder="כגון: שירות פרימיום / פופולרי ביותר"
                         value={formData.badge || ''}
@@ -606,8 +620,8 @@ export default function AdminPanel({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-amber-400 mb-1">{isEn ? 'Badge / Tag (English)' : 'תווית/תגית מוצר (באנגלית)'}</label>
-                      <input
+                      <label htmlFor="admin-field-6" className="block text-xs font-bold text-amber-400 mb-1">{isEn ? 'Badge / Tag (English)' : 'תווית/תגית מוצר (באנגלית)'}</label>
+                      <input id="admin-field-6"
                         type="text"
                         placeholder="e.g. Premium Service / Most Popular"
                         value={formData.badgeEn || ''}
@@ -646,10 +660,10 @@ export default function AdminPanel({
 
                   {/* Revit Supported Versions Edit Section */}
                   <div className="p-3.5 rounded-xl bg-slate-950/80 border border-cyan-500/20 space-y-2">
-                    <label className="block text-xs font-bold text-cyan-400">
+                    <label htmlFor="admin-field-7" className="block text-xs font-bold text-cyan-400">
                       {isEn ? 'Supported Revit Version Tag *' : 'גרסת תמיכה ברוויט (Revit Version Tag) *'}
                     </label>
-                    <input
+                    <input id="admin-field-7"
                       type="text"
                       required
                       placeholder="e.g. Revit 2022+ or Revit 2021-2025"
@@ -680,8 +694,8 @@ export default function AdminPanel({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Pricing Type' : 'סוג התמחור'}</label>
-                      <select
+                      <label htmlFor="admin-field-8" className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Pricing Type' : 'סוג התמחור'}</label>
+                      <select id="admin-field-8"
                         value={formData.isService ? 'service' : 'price'}
                         onChange={(e) => setFormData({ ...formData, isService: e.target.value === 'service' })}
                         className="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-cyan-500"
@@ -693,8 +707,8 @@ export default function AdminPanel({
 
                     {!formData.isService ? (
                       <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Price (₪) *' : 'מחיר (₪) *'}</label>
-                        <input
+                        <label htmlFor="admin-field-9" className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Price (₪) *' : 'מחיר (₪) *'}</label>
+                        <input id="admin-field-9"
                           type="number"
                           required
                           value={formData.price || ''}
@@ -704,8 +718,8 @@ export default function AdminPanel({
                       </div>
                     ) : (
                       <div>
-                        <label className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Price Label' : 'תווית מחיר'}</label>
-                        <input
+                        <label htmlFor="admin-field-10" className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Price Label' : 'תווית מחיר'}</label>
+                        <input id="admin-field-10"
                           type="text"
                           value={formData.priceLabel}
                           onChange={(e) => setFormData({ ...formData, priceLabel: e.target.value })}
@@ -716,8 +730,8 @@ export default function AdminPanel({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Short Description (Hebrew) *' : 'תיאור קצר בקטלוג (בעברית) *'}</label>
-                    <input
+                    <label htmlFor="admin-field-11" className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Short Description (Hebrew) *' : 'תיאור קצר בקטלוג (בעברית) *'}</label>
+                    <input id="admin-field-11"
                       type="text"
                       required
                       value={formData.shortDescription}
@@ -727,8 +741,8 @@ export default function AdminPanel({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Short Description (English)' : 'תיאור קצר בקטלוג (באנגלית)'}</label>
-                    <input
+                    <label htmlFor="admin-field-12" className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Short Description (English)' : 'תיאור קצר בקטלוג (באנגלית)'}</label>
+                    <input id="admin-field-12"
                       type="text"
                       value={formData.shortDescriptionEn}
                       onChange={(e) => setFormData({ ...formData, shortDescriptionEn: e.target.value })}
@@ -737,8 +751,8 @@ export default function AdminPanel({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Extended Description' : 'תיאור מורחב במודל הפרטים'}</label>
-                    <textarea
+                    <label htmlFor="admin-field-13" className="block text-xs font-bold text-slate-300 mb-1">{isEn ? 'Extended Description' : 'תיאור מורחב במודל הפרטים'}</label>
+                    <textarea id="admin-field-13"
                       rows={3}
                       value={formData.description}
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -751,14 +765,14 @@ export default function AdminPanel({
                     <label className="block text-xs font-bold text-slate-300">{isEn ? 'Product Image *' : 'תמונת המוצר / שירות *'}</label>
                     
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                      <label className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/40 hover:border-cyan-400 text-cyan-300 hover:text-white text-xs font-bold cursor-pointer transition shadow-sm">
+                      <label className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 focus-within:ring-2 focus-within:ring-cyan-400 rounded-xl bg-slate-900 border border-cyan-500/40 hover:border-cyan-400 text-cyan-300 hover:text-white text-xs font-bold cursor-pointer transition shadow-sm">
                         <Upload className="h-4 w-4 text-cyan-400" />
                         <span>{isEn ? 'Choose image from computer' : 'בחר תמונה מהמחשב'}</span>
                         <input
                           type="file"
                           accept="image/*"
                           onChange={handleImageFileChange}
-                          className="hidden"
+                          className="sr-only"
                         />
                       </label>
 
@@ -767,6 +781,7 @@ export default function AdminPanel({
                       <div className="flex-[2]">
                         <input
                           type="text"
+                          aria-label={isEn ? "Image URL or public path" : "קישור URL / נתיב תמונה"}
                           placeholder={isEn ? "Paste image URL or public path" : "הדבק קישור URL / נתיב תמונה"}
                           value={formData.image}
                           onChange={(e) => setFormData({ ...formData, image: e.target.value })}
@@ -824,10 +839,10 @@ export default function AdminPanel({
                   </h3>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label htmlFor="admin-field-14" className="block text-xs font-bold text-slate-300 mb-1">
                       {isEn ? 'WhatsApp Order Number (with 972 country code) *' : 'מספר טלפון לקבלת הודעות WhatsApp (כולל קידומת 972) *'}
                     </label>
-                    <input
+                    <input id="admin-field-14"
                       type="text"
                       required
                       placeholder="972500000000"
@@ -838,10 +853,10 @@ export default function AdminPanel({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label htmlFor="admin-field-15" className="block text-xs font-bold text-slate-300 mb-1">
                       {isEn ? 'Contact & 2FA Recipient Email *' : 'כתובת אימייל לקבלת קוד 2FA והפניות *'}
                     </label>
-                    <input
+                    <input id="admin-field-15"
                       type="email"
                       required
                       value={settingsForm.contactEmail}
@@ -858,8 +873,8 @@ export default function AdminPanel({
                     </h4>
 
                     <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">EmailJS Service ID</label>
-                      <input
+                      <label htmlFor="admin-field-16" className="block text-[11px] text-slate-400 mb-1">EmailJS Service ID</label>
+                      <input id="admin-field-16"
                         type="text"
                         placeholder="e.g. service_xxxxxx"
                         value={settingsForm.emailjsServiceId}
@@ -869,8 +884,8 @@ export default function AdminPanel({
                     </div>
 
                     <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">EmailJS Template ID</label>
-                      <input
+                      <label htmlFor="admin-field-17" className="block text-[11px] text-slate-400 mb-1">EmailJS Template ID</label>
+                      <input id="admin-field-17"
                         type="text"
                         placeholder="e.g. template_xxxxxx"
                         value={settingsForm.emailjsTemplateId}
@@ -880,8 +895,8 @@ export default function AdminPanel({
                     </div>
 
                     <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">EmailJS Public Key</label>
-                      <input
+                      <label htmlFor="admin-field-18" className="block text-[11px] text-slate-400 mb-1">EmailJS Public Key</label>
+                      <input id="admin-field-18"
                         type="text"
                         placeholder="e.g. user_xxxxxx / Public Key"
                         value={settingsForm.emailjsPublicKey}

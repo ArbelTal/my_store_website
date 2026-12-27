@@ -111,7 +111,28 @@ export const translations = {
     verifyOtpBtn: "אימות קוד וכניסה לניהול",
     resendOtpBtn: "שלח קוד חדש",
     otpExpiresIn: "הקוד בתוקף ל-{{time}} דקות",
-    emailjsSettingsTitle: "הגדרות מפתחות EmailJS לשליחת מייל 2FA"
+    emailjsSettingsTitle: "הגדרות מפתחות EmailJS לשליחת מייל 2FA",
+
+    // Accessibility
+    skipToContent: "דלג לתוכן הראשי",
+    homeLink: "REVIT TOOLS, הצגת כל הקטלוג",
+    cartWithCount: "סל קניות, {{count}} פריטים",
+    closeCart: "סגירת סל הקניות",
+    closeProduct: "סגירת חלון הפרטים",
+    closeAdmin: "סגירת פאנל הניהול",
+    removeItem: "הסרת {{name}} מהסל",
+    decreaseWorkstations: "הפחתת עמדה",
+    increaseWorkstations: "הוספת עמדה",
+    workstationsFor: "מספר עמדות עבור {{name}}",
+    searchLabel: "חיפוש בקטלוג",
+    categoriesLabel: "סינון לפי קטגוריה",
+    opensNewWindow: "(נפתח בחלון חדש)",
+    requiredField: "(שדה חובה)",
+    revitVersionLabel: "גרסת Revit",
+    accessibilityStatement: "הצהרת נגישות",
+    backToStore: "חזרה לחנות",
+    switchLanguage: "Switch to English",
+    productDialogLabel: "פרטי המוצר"
   },
 
   en: {
@@ -226,6 +247,27 @@ export const translations = {
     verifyOtpBtn: "Verify Code & Unlock Console",
     resendOtpBtn: "Resend Code",
     otpExpiresIn: "Code expires in {{time}} min",
-    emailjsSettingsTitle: "2FA EmailJS API Configuration"
+    emailjsSettingsTitle: "2FA EmailJS API Configuration",
+
+    // Accessibility
+    skipToContent: "Skip to main content",
+    homeLink: "REVIT TOOLS, show the full catalog",
+    cartWithCount: "Cart, {{count}} items",
+    closeCart: "Close cart",
+    closeProduct: "Close details",
+    closeAdmin: "Close admin panel",
+    removeItem: "Remove {{name}} from the cart",
+    decreaseWorkstations: "Remove a workstation",
+    increaseWorkstations: "Add a workstation",
+    workstationsFor: "Workstations for {{name}}",
+    searchLabel: "Search the catalog",
+    categoriesLabel: "Filter by category",
+    opensNewWindow: "(opens in a new window)",
+    requiredField: "(required)",
+    revitVersionLabel: "Revit version",
+    accessibilityStatement: "Accessibility statement",
+    backToStore: "Back to the store",
+    switchLanguage: "עבור לעברית",
+    productDialogLabel: "Product details"
   }
 };

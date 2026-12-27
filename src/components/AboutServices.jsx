@@ -20,7 +20,7 @@ export default function AboutServices({ lang, t }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           
           <div className="p-8 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/30 transition shadow-md dark:shadow-xl space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-700 dark:text-cyan-400">
               <Cpu className="h-6 w-6" />
             </div>
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">{t('feature1Title')}</h3>
@@ -30,7 +30,7 @@ export default function AboutServices({ lang, t }) {
           </div>
 
           <div className="p-8 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/30 transition shadow-md dark:shadow-xl space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-700 dark:text-cyan-400">
               <Zap className="h-6 w-6" />
             </div>
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">{t('feature2Title')}</h3>
@@ -40,7 +40,7 @@ export default function AboutServices({ lang, t }) {
           </div>
 
           <div className="p-8 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/30 transition shadow-md dark:shadow-xl space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-700 dark:text-cyan-400">
               <ShieldCheck className="h-6 w-6" />
             </div>
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">{t('feature3Title')}</h3>

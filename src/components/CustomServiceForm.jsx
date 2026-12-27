@@ -51,7 +51,7 @@ ${formData.details}`;
         {/* Section Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 dark:bg-cyan-950/80 border border-cyan-200 dark:border-cyan-500/30 text-cyan-700 dark:text-cyan-400 text-xs font-bold mb-3 shadow-sm">
-            <Wrench className="h-3.5 w-3.5" />
+            <Wrench aria-hidden="true" className="h-3.5 w-3.5" />
             <span>{isEn ? 'Custom Development' : 'התאמה אישית מלאה'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -69,60 +69,64 @@ ${formData.details}`;
             
             {/* Step 1: Select Service Type */}
             <div>
-              <label className="block text-sm font-bold text-slate-800 dark:text-slate-300 mb-3">
+              <p id="service-type-label" className="block text-sm font-bold text-slate-800 dark:text-slate-300 mb-3">
                 {t('serviceType')}
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+              </p>
+              <div role="group" aria-labelledby="service-type-label" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 
                 <button
                   type="button"
                   onClick={() => setServiceType('pyrevit')}
+                  aria-pressed={serviceType === 'pyrevit'}
                   className={`flex flex-col items-center text-center p-4 rounded-2xl border transition-all ${
                     serviceType === 'pyrevit'
                       ? 'bg-cyan-500/15 border-cyan-500 dark:border-cyan-400 text-cyan-700 dark:text-cyan-300 shadow-md shadow-cyan-500/10'
                       : 'bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700'
                   }`}
                 >
-                  <Code className="h-7 w-7 text-cyan-600 dark:text-cyan-400 mb-2" />
+                  <Code aria-hidden="true" className="h-7 w-7 text-cyan-700 dark:text-cyan-400 mb-2" />
                   <span className="text-xs font-bold">{isEn ? 'pyRevit Automation' : 'אוטומציית pyRevit'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setServiceType('template')}
+                  aria-pressed={serviceType === 'template'}
                   className={`flex flex-col items-center text-center p-4 rounded-2xl border transition-all ${
                     serviceType === 'template'
                       ? 'bg-cyan-500/15 border-cyan-500 dark:border-cyan-400 text-cyan-700 dark:text-cyan-300 shadow-md shadow-cyan-500/10'
                       : 'bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700'
                   }`}
                 >
-                  <FileSpreadsheet className="h-7 w-7 text-cyan-600 dark:text-cyan-400 mb-2" />
+                  <FileSpreadsheet aria-hidden="true" className="h-7 w-7 text-cyan-700 dark:text-cyan-400 mb-2" />
                   <span className="text-xs font-bold">{isEn ? 'Electrical Modeling' : 'מידול חשמל'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setServiceType('families')}
+                  aria-pressed={serviceType === 'families'}
                   className={`flex flex-col items-center text-center p-4 rounded-2xl border transition-all ${
                     serviceType === 'families'
                       ? 'bg-cyan-500/15 border-cyan-500 dark:border-cyan-400 text-cyan-700 dark:text-cyan-300 shadow-md shadow-cyan-500/10'
                       : 'bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700'
                   }`}
                 >
-                  <Box className="h-7 w-7 text-cyan-600 dark:text-cyan-400 mb-2" />
+                  <Box aria-hidden="true" className="h-7 w-7 text-cyan-700 dark:text-cyan-400 mb-2" />
                   <span className="text-xs font-bold">{isEn ? 'Revit Families' : 'משפחות Revit'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setServiceType('bim')}
+                  aria-pressed={serviceType === 'bim'}
                   className={`flex flex-col items-center text-center p-4 rounded-2xl border transition-all ${
                     serviceType === 'bim'
                       ? 'bg-cyan-500/15 border-cyan-500 dark:border-cyan-400 text-cyan-700 dark:text-cyan-300 shadow-md shadow-cyan-500/10'
                       : 'bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700'
                   }`}
                 >
-                  <Layers className="h-7 w-7 text-cyan-600 dark:text-cyan-400 mb-2" />
+                  <Layers aria-hidden="true" className="h-7 w-7 text-cyan-700 dark:text-cyan-400 mb-2" />
                   <span className="text-xs font-bold">{isEn ? 'BIM Support' : 'ליווי BIM'}</span>
                 </button>
 
@@ -132,9 +136,11 @@ ${formData.details}`;
             {/* Step 2: Contact Info */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-800 dark:text-slate-300 mb-1.5">{t('fullName')}</label>
+                <label htmlFor="custom-name" className="block text-xs font-bold text-slate-800 dark:text-slate-300 mb-1.5">{t('fullName')} <span aria-hidden="true">*</span><span className="sr-only">{t('requiredField')}</span></label>
                 <input
+                  id="custom-name"
                   type="text"
+                  autoComplete="name"
                   required
                   placeholder={isEn ? "Full name" : "ישראל ישראלי"}
                   value={formData.name}
@@ -144,9 +150,11 @@ ${formData.details}`;
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-800 dark:text-slate-300 mb-1.5">{t('phoneWhatsapp')}</label>
+                <label htmlFor="custom-phone" className="block text-xs font-bold text-slate-800 dark:text-slate-300 mb-1.5">{t('phoneWhatsapp')} <span aria-hidden="true">*</span><span className="sr-only">{t('requiredField')}</span></label>
                 <input
+                  id="custom-phone"
                   type="tel"
+                  autoComplete="tel"
                   required
                   placeholder="050-0000000"
                   value={formData.phone}
@@ -156,9 +164,11 @@ ${formData.details}`;
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-800 dark:text-slate-300 mb-1.5">{t('emailAddress')}</label>
+                <label htmlFor="custom-email" className="block text-xs font-bold text-slate-800 dark:text-slate-300 mb-1.5">{t('emailAddress')}</label>
                 <input
+                  id="custom-email"
                   type="email"
+                  autoComplete="email"
                   placeholder="name@office.co.il"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -170,10 +180,11 @@ ${formData.details}`;
             {/* Step 3: Project Details */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-bold text-slate-800 dark:text-slate-300">{isEn ? 'Project Details & Specifications *' : 'תאור הפרויקט / הדרישות *'}</label>
+                <label htmlFor="custom-details" className="block text-xs font-bold text-slate-800 dark:text-slate-300">{isEn ? 'Project Details & Specifications' : 'תאור הפרויקט / הדרישות'} <span aria-hidden="true">*</span><span className="sr-only">{t('requiredField')}</span></label>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-slate-500 dark:text-slate-400">Revit Version:</span>
+                  <label htmlFor="custom-revit-version" className="text-xs text-slate-600 dark:text-slate-400">{t('revitVersionLabel')}:</label>
                   <select
+                    id="custom-revit-version"
                     value={formData.revitVersion}
                     onChange={(e) => setFormData({ ...formData, revitVersion: e.target.value })}
                     className="bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-200 text-xs rounded-lg px-2 py-1 focus:outline-none focus:border-cyan-500"
@@ -190,6 +201,7 @@ ${formData.details}`;
               </div>
               
               <textarea
+                id="custom-details"
                 required
                 rows={4}
                 placeholder={isEn ? "Describe the project, the manual task to automate, or the family you need..." : "תארו את הפרויקט, את הפעולה הידנית שתרצו לאטמט או את המשפחה שאתם צריכים..."}
@@ -201,15 +213,15 @@ ${formData.details}`;
 
             {/* Submit Button */}
             <div className="flex items-center justify-between pt-2">
-              <span className="text-xs text-slate-500 dark:text-slate-400">
-                {isEn ? '* Inquiry will be sent directly via WhatsApp for quick response' : '* הפנייה תשלח ישירות ל-WhatsApp לקבלת מענה מהיר'}
+              <span className="text-xs text-slate-600 dark:text-slate-400">
+                {isEn ? 'Fields marked * are required. Your inquiry is sent directly via WhatsApp for a quick response.' : 'שדות המסומנים ב-* הם שדות חובה. הפנייה תשלח ישירות ל-WhatsApp לקבלת מענה מהיר.'}
               </span>
               
               <button
                 type="submit"
-                className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-xl shadow-cyan-500/20 transition transform hover:-translate-y-0.5"
+                className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-xl shadow-cyan-500/20 transition transform hover:-translate-y-0.5"
               >
-                <MessageSquare className="h-4 w-4" />
+                <MessageSquare aria-hidden="true" className="h-4 w-4" />
                 <span>{t('submitRequestWhatsApp')}</span>
               </button>
             </div>
